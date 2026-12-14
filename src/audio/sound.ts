@@ -292,6 +292,30 @@ class SoundEngine {
       this.tone(note.f * 0.5, note.f * 0.5, note.d, 'sine', 0.1, note.t);
     }
   }
+
+  public playNitro(): void {
+    this.tone(180, 520, 0.22, 'sawtooth', 0.11, 0);
+    this.tone(360, 860, 0.18, 'triangle', 0.12, 0.04);
+  }
+
+  public playCheckpoint(): void {
+    this.tone(587, 880, 0.09, 'triangle', 0.16, 0);
+    this.tone(880, 1175, 0.12, 'sine', 0.14, 0.06);
+  }
+
+  public playSpeedTrap(): void {
+    this.tone(740, 1480, 0.12, 'sine', 0.18, 0);
+    this.tone(1100, 1760, 0.16, 'triangle', 0.16, 0.08);
+  }
+
+  public playCountdown(go: boolean): void {
+    if (go) {
+      this.tone(523, 1046, 0.22, 'triangle', 0.22, 0);
+      this.tone(784, 1568, 0.25, 'sine', 0.16, 0.04);
+    } else {
+      this.tone(440, 420, 0.14, 'triangle', 0.18, 0);
+    }
+  }
 }
 
 export const sound = new SoundEngine();

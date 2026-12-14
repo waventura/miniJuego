@@ -23,7 +23,8 @@ export type GameId =
   | 'tictactoe'
   | 'waterballoons'
   | 'alphabet'
-  | 'farm';
+  | 'farm'
+  | 'forza';
 
 export type ScreenId = 'select' | 'menu' | 'playing' | 'victory';
 

@@ -126,6 +126,13 @@ const ALL_GAMES: GameCardDef[] = [
     subtitle: '3 niveles • ¡Animales!',
     bg: '#84CC16',
     border: '#4D7C0F',
+  },
+  {
+    id: 'forza',
+    title: '14. FORZA',
+    subtitle: 'Carreras + Mundo Abierto',
+    bg: '#E11D48',
+    border: '#881337',
     isNew: true,
   },
 ];
@@ -309,7 +316,7 @@ export class GameMenuScreen {
     drawTactileButton(ctx, {
       rect: this.pageBtn,
       label:
-        this.page === 0 ? '★ MÁS JUEGOS (9–13) ▶' : '◀ VER JUEGOS (1–8)',
+        this.page === 0 ? '★ MÁS JUEGOS (9–14) ▶' : '◀ VER JUEGOS (1–8)',
       bg: '#F59E0B',
       border: '#B45309',
       fontSize: 26,
@@ -567,6 +574,46 @@ export class GameMenuScreen {
         ctx.textBaseline = 'middle';
         ctx.fillText(b.letter, b.x, b.y + bob + 2);
       }
+    } else if (id === 'forza') {
+      // Mini Horizon Island + curving track + supercar!
+      ctx.fillStyle = '#38BDF8';
+      fillRoundRect(ctx, -64, -50, 128, 100, 16);
+      ctx.fill();
+      ctx.fillStyle = '#4ADE80';
+      ctx.beginPath();
+      ctx.ellipse(0, 6, 56, 38, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // Curving asphalt track
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 18;
+      ctx.beginPath();
+      ctx.ellipse(0, 8, 38, 22, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.strokeStyle = '#FACC15';
+      ctx.lineWidth = 2.5;
+      ctx.setLineDash([7, 7]);
+      ctx.beginPath();
+      ctx.ellipse(0, 8, 38, 22, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      // Animated supercar orbiting the island track
+      const a = this.time * 2.2;
+      const cxCar = Math.cos(a) * 38;
+      const cyCar = 8 + Math.sin(a) * 22;
+      const angCar = Math.atan2(Math.cos(a) * 22, -Math.sin(a) * 38);
+      ctx.save();
+      ctx.translate(cxCar, cyCar);
+      ctx.rotate(angCar);
+      ctx.fillStyle = '#EF4444';
+      ctx.strokeStyle = '#0F172A';
+      ctx.lineWidth = 2.5;
+      fillRoundRect(ctx, -14, -8, 28, 16, 5);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(-12, -2, 24, 4);
+      ctx.restore();
+      drawStar(ctx, 40, -34, 15, this.time * 2.5);
     } else {
       // Red Barn + cute little cow face!
       ctx.fillStyle = '#DC2626';

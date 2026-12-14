@@ -33,6 +33,7 @@ import { TicTacToeGame } from './games/ticTacToeGame';
 import { WaterBalloonGame } from './games/waterBalloonGame';
 import { AlphabetGame } from './games/alphabetGame';
 import { FarmGame } from './games/farmGame';
+import { ForzaGame } from './games/forzaGame';
 import { drawTactileButton } from './ui/buttons';
 import { CURRENT_VERSION, updater } from './updater';
 
@@ -200,6 +201,9 @@ function launchGame(gameId: GameId, level = 1): void {
       break;
     case 'farm':
       activeGame = new FarmGame(selectedCharacter, level);
+      break;
+    case 'forza':
+      activeGame = new ForzaGame(selectedCharacter, level);
       break;
   }
   screen = 'playing';
